@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Kids Toys</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#8ED8F8; --sky-deep:#2E9FD8; --butter:#FFD84D; --cream:#FFFDF7; --white:#fff;
+  --pink:#FFD6E7; --mint:#CFF5E3; --lilac:#E3D9FF; --peach:#FFE3CC; --ink:#22406B; --muted:#5F7694;
+  --r:22px; --shadow:0 12px 30px rgba(46,159,216,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,.logo,.price,.btn{font-family:'Fredoka',system-ui,sans-serif}
+a{color:inherit}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--sky-deep);outline-offset:3px;border-radius:8px}
+img{max-width:100%}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,253,247,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e3eef7;padding-top:env(safe-area-inset-top,0px)}
+.bar{max-width:1140px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:16px}
+.logo{font-size:1.6rem;font-weight:700;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;cursor:pointer}
+.logo span.dot{width:34px;height:34px;border-radius:10px;background:var(--butter);display:grid;place-items:center;font-size:1.2rem;transform:rotate(-6deg)}
+nav{display:flex;align-items:center;gap:6px}
+nav a{padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:700;transition:background .2s}
+nav a:hover{background:var(--sky)}
+nav a.active{background:var(--sky);color:var(--ink)}
+.cart-btn{position:relative;background:var(--butter)!important;margin-left:6px}
+.badge{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:var(--sky-deep);color:#fff;font-size:.75rem;display:grid;place-items:center;padding:0 6px;font-weight:800;border:2px solid var(--cream)}
+.badge.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.35)}}
+.menu-toggle{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--ink)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;background:var(--butter);color:var(--ink);padding:12px 22px;border-radius:999px;font-weight:600;font-size:1.05rem;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;box-shadow:0 4px 0 #e8bd2e}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #e8bd2e}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #e8bd2e}
+.btn.blue{background:var(--sky);box-shadow:0 4px 0 #5fb8e0}
+.btn.blue:hover{box-shadow:0 7px 0 #5fb8e0}
+.btn.green{background:#25D366;color:#fff;box-shadow:0 4px 0 #1ca653}
+.btn.green:hover{box-shadow:0 7px 0 #1ca653}
+.btn.ghost{background:#fff;box-shadow:0 4px 0 #d6e6f2}
+.btn.small{padding:8px 14px;font-size:.95rem}
+.btn.full{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+main{flex:1;width:100%}
+.page{display:none;max-width:1140px;margin:auto;padding:40px 20px 70px;animation:fade .45s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.page-title{font-size:2.4rem;margin-bottom:6px}
+.page-sub{color:var(--muted);margin-bottom:26px}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;background:var(--sky);border-radius:32px;padding:56px 48px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.25);right:-60px;bottom:-90px}
+.hero h1{font-size:3.2rem;line-height:1.08;margin-bottom:14px;position:relative;z-index:1}
+.hero p{font-size:1.2rem;margin-bottom:26px;position:relative;z-index:1;max-width:460px}
+.hero .btn{position:relative;z-index:1}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(28px);animation:word .6s cubic-bezier(.2,.9,.3,1.25) forwards;animation-delay:calc(var(--i) * .12s)}
+.hero h1 .wob{color:var(--ink);animation:word .6s cubic-bezier(.2,.9,.3,1.25) .6s forwards,wobble 2.4s ease-in-out 1.4s infinite}
+@keyframes word{to{opacity:1;transform:none}}
+@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative;z-index:1}
+.tile{aspect-ratio:1;border-radius:24px;display:grid;place-items:center;font-size:3.6rem;background:#fff;box-shadow:0 8px 0 rgba(34,64,107,.12);animation:pop .6s both;transition:transform .3s}
+.tile:nth-child(2){background:var(--butter);animation-delay:.08s}
+.tile:nth-child(3){background:var(--pink);animation-delay:.16s}
+.tile:nth-child(4){background:var(--mint);animation-delay:.24s}
+.tile:nth-child(5){background:var(--lilac);animation-delay:.32s}
+.tile:nth-child(6){background:var(--peach);animation-delay:.4s}
+.tile:hover{transform:rotate(-7deg) scale(1.08)}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-10deg)}to{opacity:1;transform:none}}
+
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:56px 0 22px;flex-wrap:wrap}
+.section-head h2{font-size:2rem}
+.section-head a{font-weight:700;color:var(--sky-deep);text-decoration:none}
+
+/* Product grid & cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 4px 14px rgba(34,64,107,.06);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.art{height:170px;display:grid;place-items:center;font-size:5rem;transition:transform .35s}
+.card:hover .art{transform:scale(1.08) rotate(-4deg)}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{align-self:flex-start;font-size:.78rem;font-weight:800;background:var(--cream);border:1px solid #e3eef7;color:var(--muted);border-radius:999px;padding:2px 10px}
+.card h3{font-size:1.2rem;line-height:1.2}
+.card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px}
+.price{font-size:1.2rem;font-weight:600;color:var(--ink)}
+
+.art img,.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb{overflow:hidden}
+/* Filters */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:2px solid #d9ebf6;background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;color:var(--ink);transition:all .2s}
+.chip:hover{border-color:var(--sky)}
+.chip.on{background:var(--sky);border-color:var(--sky)}
+.empty{text-align:center;padding:40px;color:var(--muted);grid-column:1/-1}
+
+/* Cart */
+.two{display:grid;grid-template-columns:1.6fr 1fr;gap:26px;align-items:start}
+.panel{background:#fff;border-radius:var(--r);padding:24px;box-shadow:0 4px 14px rgba(34,64,107,.06)}
+.line{display:grid;grid-template-columns:70px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid #eef5fa}
+.line:last-child{border-bottom:0}
+.thumb{width:70px;height:70px;border-radius:16px;display:grid;place-items:center;font-size:2.2rem}
+.line h3{font-size:1.05rem}
+.qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qty button{width:32px;height:32px;border-radius:50%;border:0;background:var(--cream);box-shadow:inset 0 0 0 2px #d9ebf6;cursor:pointer;font-size:1.1rem;font-weight:800;color:var(--ink);transition:background .2s}
+.qty button:hover{background:var(--sky)}
+.qty span{min-width:24px;text-align:center;font-weight:800}
+.line-right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.remove{background:none;border:0;color:#d0486d;font-weight:700;cursor:pointer;font-size:.9rem}
+.remove:hover{text-decoration:underline}
+.sum-row{display:flex;justify-content:space-between;padding:8px 0;color:var(--muted)}
+.sum-total{display:flex;justify-content:space-between;font-size:1.4rem;font-family:'Fredoka';font-weight:700;border-top:2px dashed #d9ebf6;margin-top:10px;padding-top:14px}
+.panel .btn{margin-top:18px}
+.note{font-size:.9rem;color:var(--muted);margin-top:10px;text-align:center}
+
+/* Checkout */
+form .field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+label{font-weight:800;font-size:.95rem}
+input,textarea{border:2px solid #d9ebf6;border-radius:14px;padding:12px 14px;background:var(--cream);color:var(--ink);transition:border-color .2s,background .2s;width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--sky-deep);background:#fff}
+textarea{resize:vertical;min-height:90px}
+.err{color:#d0486d;font-size:.85rem;font-weight:700;display:none}
+.field.bad input,.field.bad textarea{border-color:#d0486d}
+.field.bad .err{display:block}
+.order-items{list-style:none;margin-bottom:6px}
+.order-items li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:.98rem}
+.actions{display:grid;gap:10px;margin-top:6px}
+.success{text-align:center;padding:30px 10px}
+.success .big{font-size:4.5rem;animation:pop .6s both}
+.success h2{font-size:1.9rem;margin:10px 0 6px}
+
+/* Contact */
+.contact-hero{background:var(--mint);border-radius:28px;padding:44px;text-align:center;margin-bottom:24px}
+.contact-hero h2{font-size:2rem;margin-bottom:8px}
+.contact-hero p{color:var(--muted);margin-bottom:22px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.info a{background:#fff;border-radius:var(--r);padding:24px;text-decoration:none;text-align:center;box-shadow:0 4px 14px rgba(34,64,107,.06);transition:transform .25s,box-shadow .25s;display:block}
+.info a:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.info .ic{font-size:2.4rem;margin-bottom:8px}
+.info b{font-family:'Fredoka';font-size:1.2rem;display:block}
+.info small{color:var(--muted)}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.2);transition:transform .35s cubic-bezier(.2,.9,.3,1.3);z-index:100;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+footer{background:var(--ink);color:#dbe9f5;text-align:center;padding:26px 20px;font-size:.95rem}
+footer a{color:var(--butter);text-decoration:none;font-weight:700}
+
+/* Responsive */
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding:40px 28px}
+  .hero h1{font-size:2.5rem}
+  .tiles{max-width:360px;margin:auto}
+  .two{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  .menu-toggle{display:block}
+  nav{position:absolute;top:100%;left:0;right:0;background:var(--cream);flex-direction:column;align-items:stretch;padding:10px 20px 18px;border-bottom:1px solid #e3eef7;display:none}
+  nav.open{display:flex}
+  nav a{padding:12px 16px}
+  .cart-btn{margin:6px 0 0}
+  .page-title{font-size:1.9rem}
+  .hero{padding:32px 22px}
+  .hero h1{font-size:2.1rem}
+  .hero p{font-size:1.05rem}
+  .line{grid-template-columns:56px 1fr;}
+  .thumb{width:56px;height:56px;font-size:1.8rem}
+  .line-right{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center;text-align:left}
+  .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .art{height:130px;font-size:3.8rem}
+  .card-body{padding:12px}
+  .card h3{font-size:1.02rem}
+  .panel{padding:18px}
+}
+@media (max-width:380px){
+  .hero h1{font-size:1.8rem}
+  .page-title{font-size:1.6rem}
+  .logo{font-size:1.3rem}
+  .grid{gap:10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 span{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#home"><span class="dot">🧸</span>Happy Kids Toys</a>
+    <button class="menu-toggle" id="menuBtn" aria-label="Open menu">☰</button>
+    <nav id="nav">
+      <a href="#home" data-route="home">Home</a>
+      <a href="#shop" data-route="shop">Shop</a>
+      <a href="#contact" data-route="contact">Contact</a>
+      <a href="#cart" data-route="cart" class="btn small cart-btn">🛒 Cart <span class="badge" id="badge">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="page" id="page-home">
+    <div class="hero">
+      <div>
+        <h1><span style="--i:0">Make</span> <span style="--i:1">Every</span> <span style="--i:2">Moment</span> <span style="--i:3">More</span> <span class="wob" style="--i:4">Fun!</span></h1>
+        <p>Discover amazing toys for happy little smiles.</p>
+        <a href="#shop" class="btn">Shop Now</a>
+      </div>
+      <div class="tiles" aria-hidden="true">
+        <div class="tile">🧸</div><div class="tile">🚗</div><div class="tile">🧱</div>
+        <div class="tile">🦄</div><div class="tile">🤖</div><div class="tile">🦖</div>
+      </div>
+    </div>
+    <div class="section-head"><h2>Featured toys</h2><a href="#shop">See all toys →</a></div>
+    <div class="grid" id="featured"></div>
+  </section>
+
+  <!-- SHOP -->
+  <section class="page" id="page-shop">
+    <h1 class="page-title">Shop all toys</h1>
+    <p class="page-sub">Pick a category or browse everything.</p>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="shopGrid"></div>
+  </section>
+
+  <!-- CART -->
+  <section class="page" id="page-cart">
+    <h1 class="page-title">Your cart</h1>
+    <p class="page-sub">Review your toys before checkout.</p>
+    <div class="two">
+      <div class="panel" id="cartItems"></div>
+      <div class="panel">
+        <h3 style="font-size:1.3rem;margin-bottom:8px">Order summary</h3>
+        <div class="sum-row"><span>Items</span><span id="sumCount">0</span></div>
+        <div class="sum-total"><span>Total</span><span id="sumTotal">LKR 0</span></div>
+        <a href="#checkout" class="btn full" id="toCheckout">Proceed to checkout</a>
+        <p class="note">Delivery charges are confirmed on WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKOUT -->
+  <section class="page" id="page-checkout">
+    <h1 class="page-title">Checkout</h1>
+    <p class="page-sub">Tell us where to deliver your toys.</p>
+    <div id="checkoutWrap" class="two">
+      <div class="panel">
+        <form id="orderForm" novalidate>
+          <div class="field" data-f="name"><label for="cName">Customer name</label><input id="cName" autocomplete="name" placeholder="e.g. Nimali Perera"><span class="err">Please enter your name.</span></div>
+          <div class="field" data-f="phone"><label for="cPhone">Phone number</label><input id="cPhone" type="tel" autocomplete="tel" placeholder="e.g. 077 123 4567"><span class="err">Enter a valid Sri Lankan phone number.</span></div>
+          <div class="field" data-f="address"><label for="cAddress">Delivery address</label><textarea id="cAddress" autocomplete="street-address" placeholder="House no, street, town"></textarea><span class="err">Please enter your delivery address.</span></div>
+          <div class="actions">
+            <button type="submit" class="btn green full" id="placeBtn">Place order on WhatsApp</button>
+          </div>
+          <p class="note">Your order opens in WhatsApp — just tap <b>Send</b> to confirm it with us.</p>
+        </form>
+      </div>
+      <div class="panel">
+        <h3 style="font-size:1.3rem;margin-bottom:10px">Order summary</h3>
+        <ul class="order-items" id="orderItems"></ul>
+        <div class="sum-total"><span>Total</span><span id="coTotal">LKR 0</span></div>
+      </div>
+    </div>
+    <div id="successWrap" class="panel success" style="display:none">
+      <div class="big">🎉</div>
+      <h2>Thank you! Your order is placed.</h2>
+      <p>We will call you soon to confirm delivery.</p>
+      <div style="margin-top:20px"><a href="#shop" class="btn blue">Keep shopping</a></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="page" id="page-contact">
+    <div class="contact-hero">
+      <h2>We are happy to help!</h2>
+      <p>Questions about a toy, sizes or delivery? Message us anytime.</p>
+      <a href="#" id="waChat" target="_blank" rel="noopener" class="btn green">Chat on WhatsApp</a>
+    </div>
+    <div class="info" id="contactInfo"></div>
+  </section>
+</main>
+
+<footer>
+  <p>🧸 Happy Kids Toys · Island-wide delivery across Sri Lanka · <a href="#contact">Contact us</a></p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   SHOP DETAILS — edit these to your real numbers and pages.
+   Phone numbers: digits only, with country code (94…), no + or spaces.
+   ============================================================ */
+const SHOP = {
+  whatsapp:  "94771234567",          // TODO: your WhatsApp number
+  phone:     "94112345678",          // TODO: your call number
+  facebook:  "https://www.facebook.com/",   // TODO: your Facebook page URL
+  instagram: "https://www.instagram.com/",  // TODO: your Instagram profile URL
+  facebookName:  "Happy Kids Toys",
+  instagramName: "@happykidstoys"
+};
+const WA_NUMBER = SHOP.whatsapp;
+const CATS = ["Educational Toys","Soft Toys","Remote Control Toys","Baby Toys","Building Blocks","Outdoor Toys"];
+const PRODUCTS = [
+  {id:1,name:"Rainbow Blocks Set",cat:"Building Blocks",price:4500,emoji:"🧱",bg:"#CFF5E3",featured:1},
+  {id:2,name:"Alphabet Learning Board",cat:"Educational Toys",price:3200,emoji:"🔤",bg:"#FFF1B8",featured:1},
+  {id:3,name:"Teddy Bear Plush",cat:"Soft Toys",price:2500,emoji:"🧸",bg:"#FFE3CC",featured:1},
+  {id:4,name:"Turbo Racing Car",cat:"Remote Control Toys",price:6800,emoji:"🏎️",bg:"#D7EEFC",featured:1},
+  {id:5,name:"Baby Rattle Set",cat:"Baby Toys",price:1800,emoji:"🍼",bg:"#FFD6E7",featured:0},
+  {id:6,name:"Bunny Soft Plush",cat:"Soft Toys",price:2200,emoji:"🐰",bg:"#EFE7FF",featured:0},
+  {id:7,name:"Solar Robot Kit",cat:"Educational Toys",price:5400,emoji:"🤖",bg:"#D7EEFC",featured:0},
+  {id:8,name:"Mini Remote Helicopter",cat:"Remote Control Toys",price:8900,emoji:"🚁",bg:"#FFF1B8",featured:0},
+  {id:9,name:"Sand & Water Table",cat:"Outdoor Toys",price:3900,emoji:"🏖️",bg:"#CFF5E3",featured:0},
+  {id:10,name:"Bouncy Play Ball",cat:"Outdoor Toys",price:1200,emoji:"⚽",bg:"#FFD6E7",featured:0},
+  {id:11,name:"Star Crib Mobile",cat:"Baby Toys",price:3600,emoji:"🌙",bg:"#EFE7FF",featured:0},
+  {id:12,name:"Dinosaur Build Kit",cat:"Building Blocks",price:5200,emoji:"🦖",bg:"#CFF5E3",featured:0},
+];
+
+const fmt = n => "LKR " + n.toLocaleString("en-LK");
+const $ = id => document.getElementById(id);
+const byId = id => PRODUCTS.find(p => p.id === id);
+
+/* Real photos: add one line per product, e.g. PHOTOS[1] = "photos/rainbow-blocks.jpg"; */
+const PHOTOS = {};
+/* If a photo is missing or fails to load, the emoji shows instead. */
+const visual = p => PHOTOS[p.id]
+  ? `<img src="${PHOTOS[p.id]}" alt="${esc(p.name)}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${p.emoji}'))">`
+  : p.emoji;
+
+/* Escape text typed by customers before showing it on the page. */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* Pretty-print a Sri Lankan number: 94771234567 -> +94 77 123 4567 */
+const prettyPhone = n => n.replace(/^94(\d{2})(\d{3})(\d{4})$/, "+94 $1 $2 $3");
+function renderContact(){
+  const wa = `https://wa.me/${SHOP.whatsapp}`;
+  $("waChat").href = wa;
+  $("contactInfo").innerHTML = `
+    <a href="tel:+${SHOP.phone}"><div class="ic">📞</div><b>Call us</b><small>${prettyPhone(SHOP.phone)}</small></a>
+    <a href="${wa}" target="_blank" rel="noopener"><div class="ic">💬</div><b>WhatsApp</b><small>${prettyPhone(SHOP.whatsapp)}</small></a>
+    <a href="${SHOP.facebook}" target="_blank" rel="noopener"><div class="ic">📘</div><b>Facebook</b><small>${esc(SHOP.facebookName)}</small></a>
+    <a href="${SHOP.instagram}" target="_blank" rel="noopener"><div class="ic">📸</div><b>Instagram</b><small>${esc(SHOP.instagramName)}</small></a>`;
+}
+
+/* ---------- Cart (localStorage) ---------- */
+const KEY = "happyKidsCart";
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { cart = {}; }
+function saveCart(){ try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} }
+function addToCart(id){
+  cart[id] = (cart[id] || 0) + 1; saveCart(); updateAll();
+  const b = $("badge"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
+  toast(byId(id).name + " added to cart");
+}
+function changeQty(id, d){
+  cart[id] = (cart[id] || 0) + d;
+  if (cart[id] <= 0) delete cart[id];
+  saveCart(); updateAll();
+}
+function removeItem(id){ delete cart[id]; saveCart(); updateAll(); toast("Item removed"); }
+function cartLines(){
+  return Object.entries(cart).map(([id, qty]) => ({p: byId(+id), qty})).filter(l => l.p);
+}
+function cartTotals(){
+  const lines = cartLines();
+  return {
+    lines,
+    count: lines.reduce((s, l) => s + l.qty, 0),
+    total: lines.reduce((s, l) => s + l.qty * l.p.price, 0)
+  };
+}
+
+/* ---------- Rendering ---------- */
+function card(p){
+  return `<article class="card">
+    <div class="art" style="background:${p.bg}">${visual(p)}</div>
+    <div class="card-body">
+      <span class="tag">${p.cat}</span>
+      <h3>${p.name}</h3>
+      <div class="card-foot">
+        <span class="price">${fmt(p.price)}</span>
+        <button class="btn small" data-add="${p.id}">Add to Cart</button>
+      </div>
+    </div>
+  </article>`;
+}
+function renderHome(){
+  $("featured").innerHTML = PRODUCTS.filter(p => p.featured).map(card).join("");
+}
+let activeCat = "All";
+function renderShop(){
+  $("filters").innerHTML = ["All", ...CATS].map(c =>
+    `<button class="chip ${c === activeCat ? "on" : ""}" data-cat="${c}">${c}</button>`).join("");
+  const list = PRODUCTS.filter(p => activeCat === "All" || p.cat === activeCat);
+  $("shopGrid").innerHTML = list.length ? list.map(card).join("") : `<p class="empty">No toys in this category yet.</p>`;
+}
+function renderCart(){
+  const {lines, count, total} = cartTotals();
+  $("sumCount").textContent = count;
+  $("sumTotal").textContent = fmt(total);
+  $("toCheckout").style.display = lines.length ? "flex" : "none";
+  if (!lines.length){
+    $("cartItems").innerHTML = `<div class="empty" style="padding:30px 10px">
+      <div style="font-size:3.5rem">🛒</div>
+      <p style="margin:8px 0 16px">Your cart is empty. Let's find some fun!</p>
+      <a href="#shop" class="btn blue">Browse toys</a></div>`;
+    return;
+  }
+  $("cartItems").innerHTML = lines.map(({p, qty}) => `
+    <div class="line">
+      <div class="thumb" style="background:${p.bg}">${visual(p)}</div>
+      <div>
+        <h3>${p.name}</h3>
+        <div class="qty">
+          <button data-dec="${p.id}" aria-label="Decrease quantity">−</button>
+          <span>${qty}</span>
+          <button data-inc="${p.id}" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+      <div class="line-right">
+        <span class="price">${fmt(p.price * qty)}</span>
+        <button class="remove" data-rm="${p.id}">Remove</button>
+      </div>
+    </div>`).join("");
+}
+function renderCheckout(){
+  const {lines, total} = cartTotals();
+  const empty = !lines.length;
+  $("checkoutWrap").style.display = empty ? "none" : "";
+  $("successWrap").style.display = "none";
+  if (empty){
+    $("checkoutWrap").style.display = "none";
+    $("successWrap").style.display = "block";
+    $("successWrap").innerHTML = `<div class="big">🧺</div><h2>Your cart is empty</h2>
+      <p>Add a few toys first, then come back to check out.</p>
+      <div style="margin-top:20px"><a href="#shop" class="btn blue">Shop toys</a></div>`;
+    return;
+  }
+  $("orderItems").innerHTML = lines.map(({p, qty}) =>
+    `<li><span>${p.name} × ${qty}</span><strong>${fmt(p.price * qty)}</strong></li>`).join("");
+  $("coTotal").textContent = fmt(total);
+}
+function updateAll(){
+  const {count} = cartTotals();
+  $("badge").textContent = count;
+  renderHome(); renderShop(); renderCart();
+  if (location.hash === "#checkout") renderCheckout();
+}
+
+/* ---------- Routing ---------- */
+const ROUTES = ["home","shop","cart","checkout","contact"];
+function route(){
+  let r = location.hash.replace("#","") || "home";
+  if (!ROUTES.includes(r)) r = "home";
+  document.querySelectorAll(".page").forEach(s => s.classList.toggle("active", s.id === "page-" + r));
+  document.querySelectorAll("nav a[data-route]").forEach(a => a.classList.toggle("active", a.dataset.route === r));
+  if (r === "checkout") { renderCheckout(); resetErrors(); }
+  if (r === "cart") renderCart();
+  $("nav").classList.remove("open");
+  window.scrollTo({top:0, behavior:"instant"});
+}
+window.addEventListener("hashchange", route);
+
+/* ---------- Events ---------- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("button, a");
+  if (!t) return;
+  if (t.dataset.add) addToCart(+t.dataset.add);
+  else if (t.dataset.cat) { activeCat = t.dataset.cat; renderShop(); }
+  else if (t.dataset.inc) changeQty(+t.dataset.inc, 1);
+  else if (t.dataset.dec) changeQty(+t.dataset.dec, -1);
+  else if (t.dataset.rm) removeItem(+t.dataset.rm);
+});
+$("menuBtn").addEventListener("click", () => $("nav").classList.toggle("open"));
+
+function validate(){
+  const vals = {
+    name: $("cName").value.trim(),
+    phone: $("cPhone").value.trim(),
+    address: $("cAddress").value.trim()
+  };
+  const ok = {
+    name: vals.name.length >= 2,
+    phone: /^(\+?94|0)?[\s-]?7\d[\s-]?\d{3}[\s-]?\d{4}$/.test(vals.phone) || /^0\d{9}$/.test(vals.phone.replace(/\s|-/g,"")),
+    address: vals.address.length >= 8
+  };
+  let valid = true;
+  for (const k in ok){
+    const f = document.querySelector(`.field[data-f="${k}"]`);
+    f.classList.toggle("bad", !ok[k]);
+    if (!ok[k]) valid = false;
+  }
+  return valid ? vals : null;
+}
+function resetErrors(){ document.querySelectorAll(".field").forEach(f => f.classList.remove("bad")); }
+
+function orderMessage(vals){
+  const {lines, total} = cartTotals();
+  const items = lines.map(({p, qty}) => `• ${p.name} x${qty} = ${fmt(p.price * qty)}`).join("\n");
+  return `Hello Happy Kids Toys! I would like to place an order:\n\n${items}\n\nTotal: ${fmt(total)}\n\nName: ${vals.name}\nPhone: ${vals.phone}\nAddress: ${vals.address}`;
+}
+
+/* There is no server, so every order is sent to the shop through WhatsApp.
+   The cart is only cleared after the WhatsApp message has been prepared,
+   and the success screen keeps a link to re-open it in case it was closed. */
+$("orderForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!cartTotals().lines.length) return;
+  const vals = validate();
+  if (!vals) { toast("Please fix the highlighted fields"); return; }
+  const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(orderMessage(vals))}`;
+  window.open(waUrl, "_blank", "noopener");
+  cart = {}; saveCart(); updateAll();
+  $("orderForm").reset();
+  $("checkoutWrap").style.display = "none";
+  $("successWrap").style.display = "block";
+  $("successWrap").innerHTML = `<div class="big">💬</div><h2>Almost done, ${esc(vals.name.split(" ")[0])}!</h2>
+    <p>Your order is ready in WhatsApp. Tap <b>Send</b> there and we will confirm delivery on ${esc(vals.phone)}.</p>
+    <div style="margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <a href="${waUrl}" target="_blank" rel="noopener" class="btn green">WhatsApp didn't open? Tap here</a>
+      <a href="#shop" class="btn blue">Keep shopping</a></div>`;
+});
+
+/* ---------- Toast ---------- */
+let tt;
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+/* ---------- Init ---------- */
+renderContact();
+updateAll();
+route();
+</script>
+</body>
+</html>
